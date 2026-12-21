@@ -137,7 +137,7 @@ export function Player({ serviceId, src, poster, sections, startAt }: { serviceI
     <div className="space-y-3">
       <div className="relative overflow-hidden rounded-lg border bg-black">
         {(error || !src) && (
-          <div role="alert" className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/85 p-4 text-center text-sm">
+          <div role="alert" className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-background/90 p-4 text-center text-sm text-foreground">
             <p>{src ? error : "No video for this lesson yet."}</p>
             {src && (
               <button onClick={() => location.reload()} className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
@@ -251,7 +251,7 @@ export function Player({ serviceId, src, poster, sections, startAt }: { serviceI
           </div>
         </div>
       )}
-      {done && <p className="text-center text-sm text-emerald-400">Marked complete. Nice work.</p>}
+      {done && <p className="text-center text-sm text-success">Marked complete. Nice work.</p>}
     </div>
   );
 }

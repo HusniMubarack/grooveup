@@ -1,24 +1,7 @@
 @import "tailwindcss";
 
-/* Dark studio + gold. shadcn-style tokens; the app is dark-only. */
-:root {
-  --background: #0b0a09;
-  --foreground: #f3efe6;
-  --card: #151311;
-  --card-foreground: #f3efe6;
-  --muted: #1f1c18;
-  --muted-foreground: #a39b8c;
-  --border: #2c2822;
-  --input: #2c2822;
-  --primary: #d4af37;
-  --primary-foreground: #1a1405;
-  --secondary: #26221c;
-  --secondary-foreground: #f3efe6;
-  --destructive: #dc4a3a;
-  --ring: #d4af37;
-  --radius: 0.75rem;
-  color-scheme: dark;
-}
+/* Colors come from the active theme: see lib/themes.ts, injected by app/layout.tsx as
+   [data-theme="..."] { --background: ...; } blocks. Below, those variables become Tailwind colors. */
 
 @theme inline {
   --color-background: var(--background);
@@ -34,6 +17,8 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
   --color-ring: var(--ring);
   --color-gold: var(--primary);
   --radius-lg: var(--radius);
@@ -44,7 +29,7 @@
 
 @layer base {
   * { border-color: var(--border); }
-  body { background: var(--background); color: var(--foreground); -webkit-tap-highlight-color: transparent; }
+  body { background: var(--background); color: var(--foreground); -webkit-tap-highlight-color: transparent; transition: background-color 0.2s, color 0.2s; }
   input[type="range"] { accent-color: var(--primary); }
 }
 

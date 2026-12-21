@@ -5,6 +5,7 @@ import { logoutAction, setModeAction } from "@/app/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { ThemeMenu } from "@/components/theme-picker";
 
 export async function Header() {
   const user = await currentUser();
@@ -22,6 +23,7 @@ export async function Header() {
           {isTeacher(user?.role) && <Link href="/studio" className="hover:text-foreground">Studio</Link>}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <ThemeMenu signedIn={!!user} />
           {user ? (
             <>
               <Badge variant={user.role === "ADMIN" ? "destructive" : "outline"}>

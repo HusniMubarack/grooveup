@@ -31,7 +31,7 @@ export function ActionButton({ action, fields, children, variant = "secondary" }
       <button
         className={cn(
           "h-7 whitespace-nowrap rounded px-2 text-[11px] font-medium",
-          variant === "destructive" && "bg-destructive/90 text-white hover:bg-destructive",
+          variant === "destructive" && "bg-destructive/90 text-destructive-foreground hover:bg-destructive",
           variant === "secondary" && "bg-secondary hover:bg-secondary/70",
           variant === "primary" && "bg-primary text-primary-foreground",
         )}

@@ -1,6 +1,6 @@
 import { LogoMark } from "@/components/logo";
 
-/** Groove up loader: logo over a bouncing gold equalizer. */
+/** Groove up loader: logo over a bouncing equalizer in the theme accent. */
 export function LoadingScreen() {
   return (
     <div role="status" aria-label="Loading" className="flex flex-col items-center justify-center gap-5">

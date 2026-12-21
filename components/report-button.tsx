@@ -14,7 +14,7 @@ export function ReportButton({ targetType, targetId }: { targetType: "USER" | "S
         <Flag className="size-3.5" /> Report
       </summary>
       {state?.ok ? (
-        <p className="mt-2 text-emerald-400">{state.ok}</p>
+        <p className="mt-2 text-success">{state.ok}</p>
       ) : (
         <form action={action} className="mt-2 grid max-w-sm gap-2 rounded-md border bg-card p-3">
           <input type="hidden" name="targetType" value={targetType} />

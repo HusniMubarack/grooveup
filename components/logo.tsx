@@ -6,9 +6,9 @@ export const MARK_PATHS = ["M5 22 Q8.5 13 12 19.5 T19 15.5 L25.5 8.5", "M19.5 8 
 export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className={className}>
-      <rect width="32" height="32" rx="8" fill="#d4af37" />
+      <rect width="32" height="32" rx="8" fill="var(--primary)" />
       {MARK_PATHS.map((d) => (
-        <path key={d} d={d} fill="none" stroke="#1a1405" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path key={d} d={d} fill="none" stroke="var(--primary-foreground)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       ))}
     </svg>
   );

@@ -65,7 +65,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
           <Thumb s={s} className="rounded-none" />
         )}
         {!unlocked && (
-          <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/75 px-2 py-1 text-xs text-primary">
+          <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-background/80 px-2 py-1 text-xs text-primary">
             <Lock className="size-3" /> Teaser
           </span>
         )}
