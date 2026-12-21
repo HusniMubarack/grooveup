@@ -64,7 +64,7 @@ export default async function AdminServices({ searchParams }: { searchParams: Pr
                   <form action={unpublishServiceAction} className="inline-flex gap-1">
                     <input type="hidden" name="serviceId" value={s.id} />
                     <input name="reason" required placeholder="Reason" className="h-7 w-28 rounded border bg-muted px-1 text-[11px]" />
-                    <button className="h-7 rounded bg-destructive/90 px-2 text-[11px] text-white">Unpublish</button>
+                    <button className="h-7 rounded bg-destructive/90 px-2 text-[11px] text-destructive-foreground">Unpublish</button>
                   </form>
                 )}
               </div>

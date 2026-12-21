@@ -22,14 +22,14 @@ export function Thumb({ s, className, locked }: { s: ThumbFields; className?: st
   return (
     <div
       className={cn("relative aspect-video overflow-hidden rounded-md bg-cover bg-center", className)}
-      style={{ backgroundImage: `url(${thumbSrc(s)}), linear-gradient(135deg, #3a2d0c, #0b0a09)` }}
+      style={{ backgroundImage: `url(${thumbSrc(s)}), linear-gradient(135deg, var(--thumb-from), var(--thumb-to))` }}
     >
       {locked && (
-        <span className="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-primary">
+        <span className="absolute right-2 top-2 rounded-full bg-background/80 p-1.5 text-primary">
           <Lock className="size-3.5" />
         </span>
       )}
-      <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 text-[11px]">{fmtDuration(s.durationSec)}</span>
+      <span className="absolute bottom-2 right-2 rounded bg-background/80 px-1.5 text-[11px] text-foreground">{fmtDuration(s.durationSec)}</span>
     </div>
   );
 }
@@ -49,7 +49,7 @@ export function ServiceCard({ s, className }: { s: CardService; className?: stri
           {s.teacher.user.name}
           {s.teacher.verified && <BadgeCheck className="size-3.5 shrink-0 text-primary" aria-label="Verified" />}
         </span>
-        <span className={cn("shrink-0", free ? "text-emerald-400" : "text-primary")}>{priceLabel(s)}</span>
+        <span className={cn("shrink-0", free ? "text-success" : "text-primary")}>{priceLabel(s)}</span>
       </p>
     </Link>
   );
@@ -69,7 +69,7 @@ export function CourseCard({ t, className }: { t: CourseTeacher; className?: str
     <Link href={`/t/${t.handle}`} className={cn("group block", className)}>
       <div
         className={cn("relative aspect-video overflow-hidden rounded-md bg-cover bg-center", t.featured && "ring-1 ring-primary/70")}
-        style={{ backgroundImage: `linear-gradient(to top, rgba(11,10,9,.9), rgba(11,10,9,.1)), url(${cover ? thumbSrc(cover) : ""}), linear-gradient(135deg, #3a2d0c, #0b0a09)` }}
+        style={{ backgroundImage: `linear-gradient(to top, color-mix(in srgb, var(--background) 90%, transparent), color-mix(in srgb, var(--background) 10%, transparent)), url(${cover ? thumbSrc(cover) : ""}), linear-gradient(135deg, var(--thumb-from), var(--thumb-to))` }}
       >
         <span className="absolute bottom-2 left-2 text-xs text-primary">{t.services.length} lessons</span>
       </div>

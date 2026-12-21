@@ -11,6 +11,7 @@ import { db } from "@/lib/db";
 import { durationError, MAX_SECTIONS } from "@/lib/categories";
 import { deleteBlocker } from "@/lib/lessons";
 import { createDirectUpload, deleteMuxAsset, muxEnabled, muxUploadBelongsTo } from "@/lib/mux";
+import { isThemeId } from "@/lib/themes";
 import { LEVELS, TYPES } from "@/lib/utils";
 
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | undefined;
@@ -75,6 +76,13 @@ export async function setModeAction(mode: "student" | "teacher") {
   if (u.role !== "BOTH") return;
   (await cookies()).set("grooveup-mode", mode, { path: "/", sameSite: "lax" });
   redirect(mode === "teacher" ? "/studio" : "/explore");
+}
+
+/** Save the picked theme to the account. The browser has already switched; this makes it follow the user to other devices. */
+export async function saveThemeAction(theme: string) {
+  const u = await currentUser();
+  if (!u || !isThemeId(theme)) return;
+  await db.user.update({ where: { id: u.id }, data: { theme } });
 }
 
 // ---------- student ----------

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Placeholder } from "@/components/placeholder";
 import { Thumb } from "@/components/service-card";
+import { ThemePicker } from "@/components/theme-picker";
 
 export default async function MyFloor() {
   const user = await requireUser("/me");
@@ -34,7 +35,7 @@ export default async function MyFloor() {
                 <Thumb s={p.service} />
                 <p className="mt-1 line-clamp-1 text-sm">{p.service.title}</p>
                 <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                  {p.completed ? <><CheckCircle2 className="size-3 text-emerald-400" /> Completed</> : `Resume at ${fmtDuration(p.lastSec)}`}
+                  {p.completed ? <><CheckCircle2 className="size-3 text-success" /> Completed</> : `Resume at ${fmtDuration(p.lastSec)}`}
                 </p>
               </Link>
             ))}
@@ -102,7 +103,12 @@ export default async function MyFloor() {
             <p className="text-sm text-muted-foreground">{user.name} · {user.email}</p>
             <div><Badge variant="outline">{user.role}</Badge></div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <h4 className="text-sm font-medium">Theme</h4>
+              <ThemePicker signedIn />
+              <p className="text-xs text-muted-foreground">Saved to your account, so it follows you to other devices.</p>
+            </div>
             <form action={logoutAction}><Button variant="secondary" className="w-full sm:w-auto">Sign out</Button></form>
           </CardContent>
         </Card>

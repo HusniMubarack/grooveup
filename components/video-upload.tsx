@@ -55,7 +55,7 @@ export function VideoUpload({ initialUploadId, status }: { initialUploadId?: str
           <UploadCloud /> {uploadId ? "Replace video" : "Upload video"}
         </Button>
         {progress !== null && <span className="text-xs text-muted-foreground">Uploading… {progress}%</span>}
-        {done && <span className="flex items-center gap-1 text-xs text-emerald-400"><CheckCircle2 className="size-3.5" /> Uploaded. Save the lesson to finish.</span>}
+        {done && <span className="flex items-center gap-1 text-xs text-success"><CheckCircle2 className="size-3.5" /> Uploaded. Save the lesson to finish.</span>}
         {!done && uploadId && status && <span className="text-xs text-muted-foreground">Hosted on Mux · {status}</span>}
       </div>
       {progress !== null && (

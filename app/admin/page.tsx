@@ -64,7 +64,7 @@ export default async function AdminOverview() {
         <ul className="divide-y rounded-md border bg-card text-sm">
           {setup.map((c) => (
             <li key={c.label} className="flex items-center gap-2 p-2">
-              <span className={c.ok ? "text-emerald-400" : "text-destructive"}>{c.ok ? "✓" : "✕"}</span>
+              <span className={c.ok ? "text-success" : "text-destructive"}>{c.ok ? "✓" : "✕"}</span>
               <span className="w-32 shrink-0 font-medium">{c.label}</span>
               <span className="min-w-0 break-words text-xs text-muted-foreground">{c.detail}</span>
             </li>

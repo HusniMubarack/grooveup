@@ -140,7 +140,7 @@ export default async function Studio() {
                         <li key={l.id} className="flex items-center gap-2 px-3 py-2">
                           <span className="min-w-0 flex-1 truncate">{l.name}</span>
                           <span className="text-muted-foreground">{l.access}</span>
-                          <span className={l.progress === "Completed" ? "text-emerald-400" : "text-muted-foreground"}>{l.progress}</span>
+                          <span className={l.progress === "Completed" ? "text-success" : "text-muted-foreground"}>{l.progress}</span>
                         </li>
                       ))}
                     </ul>

@@ -114,6 +114,17 @@ components/admin-table.tsx  the one admin table
 
 The Studio form enforces the duration limits. Teachers can edit any lesson (`/studio/edit/[id]`), add up to 8 practice sections, and delete a lesson only while no student has bought it, practiced it or gets it through their subscription; otherwise they unpublish it. The Studio also breaks earnings down by category and lists course subscribers and the students on each lesson (with access type and progress).
 
+## Themes
+
+Four themes: Electric Night (default), Soft Funk, Bold Minimal and Sunset Studio. All colors live in
+`lib/themes.ts`; the layout turns them into `[data-theme="..."]` CSS variable blocks, and `app/globals.css`
+maps the variables to Tailwind colors (`bg-background`, `text-primary`, `border`, `text-success`, ...).
+Components never hardcode colors, so to add a theme just add an entry to `THEMES`.
+
+Users pick a theme from the palette button in the header or the Profile card on My Floor. The choice applies
+instantly, is kept in localStorage (`grooveup-theme`), and for signed-in users is saved to `User.theme`, which
+wins over the device's choice on load. A tiny inline script in `<head>` applies it before first paint.
+
 ## Rules worth knowing
 
 - **Play access** (`lib/access.ts`): a lesson plays if it is free or a DEMO, if you bought it (Entitlement), or if you have an ACTIVE subscription to that teacher and the lesson is `includedInSub`. The owner and admins can always preview. Nothing plays for students if the lesson is unpublished, removed by an admin, or its teacher is banned. `/s/[id]` only ever shows the teaser.

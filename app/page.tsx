@@ -21,7 +21,7 @@ export default async function Landing() {
 
   return (
     <div className="space-y-12">
-      <section className="relative overflow-hidden rounded-2xl border bg-[radial-gradient(ellipse_at_top,_#3a2d0c_0%,_#0b0a09_65%)] px-5 py-14 text-center md:py-20">
+      <section className="relative overflow-hidden rounded-2xl border bg-[radial-gradient(ellipse_at_top,var(--thumb-from)_0%,var(--background)_65%)] px-5 py-14 text-center md:py-20">
         <LogoMark size={56} className="mx-auto" />
         <h1 className="mt-3 font-serif text-4xl leading-tight md:text-6xl">Your teacher.<br />Your floor.</h1>
         <p className="mx-auto mt-4 max-w-md text-muted-foreground">

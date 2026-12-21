@@ -2,6 +2,7 @@ import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import type { Role } from "@prisma/client";
 import { db } from "./db";
@@ -12,7 +13,7 @@ class BannedError extends CredentialsSignin {
 
 declare module "next-auth" {
   interface Session {
-    user: { id: string; email: string; name: string; role: Role };
+    user: { id: string; email: string; name: string; role: Role; theme: string | null };
   }
 }
 
@@ -36,28 +37,31 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user }) {
       const id = (user?.id ?? token.sub) as string | undefined;
       if (!id) return null;
-      const u = await db.user.findUnique({ where: { id }, select: { role: true, banned: true, name: true } });
+      const u = await db.user.findUnique({ where: { id }, select: { role: true, banned: true, name: true, theme: true } });
       if (!u || u.banned) return null;
       token.sub = id;
       token.role = u.role;
       token.name = u.name;
+      token.theme = u.theme;
       return token;
     },
     session({ session, token }) {
       session.user.id = token.sub!;
       session.user.role = token.role as Role;
       session.user.name = token.name as string;
+      session.user.theme = (token.theme as string | null) ?? null;
       return session;
     },
   },
 });
 
-export type SessionUser = { id: string; email: string; name: string; role: Role };
+export type SessionUser = { id: string; email: string; name: string; role: Role; theme: string | null };
 
-export async function currentUser(): Promise<SessionUser | null> {
+/** Cached per request: the layout, header and page all ask. */
+export const currentUser = cache(async (): Promise<SessionUser | null> => {
   const s = await auth();
   return (s?.user as SessionUser) ?? null;
-}
+});
 
 export async function requireUser(next = "/") {
   const u = await currentUser();

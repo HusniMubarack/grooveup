@@ -67,6 +67,8 @@ model User {
   passwordHash String
   role         Role     @default(STUDENT)
   banned       Boolean  @default(false)
+  /// App theme id from lib/themes.ts. Null = never picked one (use the device's choice, else the default).
+  theme        String?
   createdAt    DateTime @default(now())
 
   teacherProfile  TeacherProfile?
